@@ -69,12 +69,17 @@ export default function PortfolioSidebar() {
 
   return (
     <>
-      <header className={`portfolio-home fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b px-6 py-4 backdrop-blur-md lg:hidden ${personalRegister ? "pers-theme border-[var(--pers-border-strong)] bg-[var(--pers-surface)]/90" : "prof-theme border-slate-200 bg-white/90"}`}>
+      <header className={`portfolio-home fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b px-3 py-4 backdrop-blur-md sm:px-6 lg:hidden ${personalRegister ? "pers-theme border-[var(--pers-border-strong)] bg-[var(--pers-surface)]/90" : "prof-theme border-slate-200 bg-white/90"}`}>
         <div className="min-w-0">
           <h1 className="truncate text-lg font-semibold tracking-tight">{nameLink}</h1>
           <p className={`hidden text-xs sm:block ${personalRegister ? "text-[var(--pers-muted)]" : "text-slate-600"}`}><EditableText contentKey="personalInfo.title" fallback={info.title} label="Professional title" /></p>
         </div>
-        <div className="ml-3 flex shrink-0 items-center gap-2"><Link to="/projects" aria-current={onProjects ? "page" : undefined} className=" shrink-0 rounded-xl bg-[#263b30] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#354e40]">Projects <ArrowUpRight className="inline h-4 w-4" aria-hidden="true" /></Link><a href={resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="View résumé PDF in a new tab" title="Résumé (PDF)" className="rounded-lg p-2 hover:bg-black/5 focus-visible:outline focus-visible:outline-2"><FileText size={20} aria-hidden="true" /></a><BonsaiMark /></div>
+        <div className="ml-2 flex shrink-0 items-center gap-1 sm:ml-3 sm:gap-2">
+          <Link to="/projects" aria-current={onProjects ? "page" : undefined} className="shrink-0 rounded-xl bg-[#263b30] px-2.5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#354e40] sm:px-4">Projects <ArrowUpRight className="inline h-4 w-4" aria-hidden="true" /></Link>
+          <a href={resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="View résumé PDF in a new tab" title="Résumé (PDF)" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-black/5 focus-visible:outline focus-visible:outline-2"><FileText size={20} aria-hidden="true" /></a>
+          <a href={`${import.meta.env.BASE_URL}resume/james-mcknight-top-strengths.pdf`} target="_blank" rel="noopener noreferrer" aria-label="View Top Strengths Report PDF in a new tab" title="Top Strengths Report (PDF)" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-black/5 focus-visible:outline focus-visible:outline-2"><Award size={20} aria-hidden="true" /></a>
+          <BonsaiMark />
+        </div>
       </header>
       <aside className={`portfolio-home fixed inset-y-0 left-0 z-40 hidden w-72 flex-col justify-between overflow-y-auto border-r px-8 py-16 transition-colors duration-500 lg:flex ${personalRegister ? "pers-theme border-[var(--pers-border-strong)] bg-[var(--pers-surface)]" : "prof-theme border-slate-200 bg-white"}`}>
         <div>
